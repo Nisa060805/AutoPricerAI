@@ -1,14 +1,31 @@
 # AutoPricer AI
 
-Nesne Tabanlı Programlama (OOP) dönem projesi kapsamında geliştirilen yapay zeka destekli 2. el araç fiyat değerleme uygulaması.
+Nesne Tabanlı Programlama (OOP) dönem projesi kapsamında geliştirilmiş; katmanlı mimari, ilişkili SQLite veritabanı (Entity Framework Core) ve Google Gemini AI entegrasyonuna sahip C# (.NET 10) uygulamasıdır.
+
+## Özellikler
+- Tam CRUD İşlemleri (Ekle, Listele, Güncelle, Sil)
+- İlişkili Veritabanı: Brands (1) -> (N) Vehicles (1) -> (N) PriceEvaluations
+- Yapay Zeka & Algoritmik Değerleme (IPricingService arayüzü üzerinden)
+- Güvenlik: API anahtarı GEMINI_API_KEY ortam değişkeninden okunur
 
 ## Kullanılan Teknolojiler
-- C# / .NET 10
-- Entity Framework Core & SQLite (İlişkili 3 tablo: Brands, Vehicles, PriceEvaluations)
-- Google Gemini API (`HttpClient`)
-- GitHub Sürüm Kontrolü
+- C#, .NET 10
+- SQLite, Entity Framework Core
+- Google Gemini API (HttpClient)
+- Git & GitHub
+
+## Proje Mimarisi
+- Models/: BaseEntity, Brand, Vehicle, PriceEvaluation
+- Interfaces/: IPricingService
+- Services/: AlgorithmicPricingService, GeminiPricingService
+- Data/: AutoPricerContext
+- Program.cs: Konsol menüsü ve uygulama akışı
 
 ## Kurulum ve Çalıştırma
-```bash
-dotnet restore
-dotnet run
+1. git clone [https://github.com/Nisa060805/AutoPricerAI.git](https://github.com/Nisa060805/AutoPricerAI.git)
+2. cd AutoPricerAI
+3. dotnet restore
+4. dotnet run
+
+*(Opsiyonel) Google Gemini AI için:*
+export GEMINI_API_KEY="BURAYA_API_ANAHTARINIZ" && dotnet run
