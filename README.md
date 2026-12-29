@@ -1,31 +1,27 @@
-# AutoPricer AI
+# AutoPricerAI
 
-Nesne Tabanlı Programlama (OOP) dönem projesi kapsamında geliştirilmiş; katmanlı mimari, ilişkili SQLite veritabanı (Entity Framework Core) ve Google Gemini AI entegrasyonuna sahip C# (.NET 10) uygulamasıdır.
+Fırat Üniversitesi Teknoloji Fakültesi Yazılım Mühendisliği **YMH219 - Nesne Tabanlı Programlama** dersi final projesi.
 
-## Özellikler
-- Tam CRUD İşlemleri (Ekle, Listele, Güncelle, Sil)
-- İlişkili Veritabanı: Brands (1) -> (N) Vehicles (1) -> (N) PriceEvaluations
-- Yapay Zeka & Algoritmik Değerleme (IPricingService arayüzü üzerinden)
-- Güvenlik: API anahtarı GEMINI_API_KEY ortam değişkeninden okunur
+## Öğrenci ve Teslim Bilgileri
+- **Öğrenci:** Nisanur Kırtepe (250541079)
+- **Depo:** `Nisa060805/AutoPricerAI` (`main`)
+- **Rapor:** `AutoPricer_AI_Final_Proje_Raporu_Nisanur_Kirtepe.docx` (7 bölümlük final raporu)
 
-## Kullanılan Teknolojiler
-- C#, .NET 10
-- SQLite, Entity Framework Core
-- Google Gemini API (HttpClient)
-- Git & GitHub
+## Proje Özeti
+İkinci el araç fiyatlama ve ilan yönetim sistemi. Katmanlı OOP yapısı, SQLite/EF Core veri erişimi, deterministik fiyatlama servisi (`AlgorithmicPricingService`) ve destekleyici Gemini AI entegrasyon kurgusunu içerir.
 
-## Proje Mimarisi
-- Models/: BaseEntity, Brand, Vehicle, PriceEvaluation
-- Interfaces/: IPricingService
-- Services/: AlgorithmicPricingService, GeminiPricingService
-- Data/: AutoPricerContext
-- Program.cs: Konsol menüsü ve uygulama akışı
+## Mimari ve Yapı
+- `Models/`: Varlık sınıfları (`BaseEntity`, `Brand`, `Vehicle`, `PriceEvaluation`)
+- `Interfaces/`: Servis sözleşmeleri (`IPricingService` vb.)
+- `Data/`: EF Core / SQLite bağlamı (`AutoPricerContext`) ve seed verileri
+- `Services/`: `AlgorithmicPricingService` ve iş mantığı
+- `AutoPricerAI.slnx` / `AutoPricerAI.csproj`: Çözüm ve proje dosyaları
+- `Program.cs`: Uygulama giriş noktası
 
-## Kurulum ve Çalıştırma
-1. git clone [https://github.com/Nisa060805/AutoPricerAI.git](https://github.com/Nisa060805/AutoPricerAI.git)
-2. cd AutoPricerAI
-3. dotnet restore
-4. dotnet run
+## Veri Kalıcılığı ve Fiyatlama Notu
+- `0 TL` sorununu önlemek için seed verilerine `Mileage` ve `BasePrice` alanları eklenmiştir.
+- Kayıtların her açılışta silinmemesi için `EnsureDeleted()` satırı kapalı tutulmuştur.
+- Ana hesaplama `AlgorithmicPricingService` ile deterministik yapılır; yapay zekâ destekleyici/açıklayıcı katman olarak konumlandırılır.
 
-*(Opsiyonel) Google Gemini AI için:*
-export GEMINI_API_KEY="BURAYA_API_ANAHTARINIZ" && dotnet run
+## Çalıştırma
+- Windows üzerinde Visual Studio ile `AutoPricerAI.slnx` açılır, paketler geri yüklenir ve `Build / Start` ile çalıştırılır.
